@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Star, Bug, Pencil, ArrowRight, CheckCircle, PlayCircle } from 'lucide-react';
+import { Star, Bug, Pencil, ArrowRight, CheckCircle, PlayCircle, PenLine, BookOpen } from 'lucide-react';
 import { useProgress } from '../context/ProgressContext';
 import logo from '../assets/StJohnsLogo.png';
 
@@ -164,7 +164,7 @@ const BOOK_TITLES = {
     'sticks-and-stones': 'Sticks and Stones'
 };
 
-const Dashboard = ({ user, onSelectBook, onOpenLibrary }) => {
+const Dashboard = ({ user, onSelectBook, onOpenLibrary, onOpenPractice }) => {
     const { getContinuePoint, hasAnyProgress } = useProgress();
     const continuePoint = getContinuePoint();
     const anyProgress = hasAnyProgress();
@@ -202,7 +202,9 @@ const Dashboard = ({ user, onSelectBook, onOpenLibrary }) => {
             <div className="bg-white border-b border-slate-200 sticky top-0 z-20">
                 <div className="max-w-7xl mx-auto px-4 py-3 sm:px-6 sm:py-4 flex items-center justify-between">
                     <div className="flex items-center gap-3 sm:gap-4">
-                        <img src={logo} alt="St Johns Logo" className="h-10 sm:h-12 w-auto object-contain" />
+                        <a href="https://stjohnsenglish.com" title="Back to St John's English" aria-label="Back to St John's English home page">
+                            <img src={logo} alt="St John's School crest" className="h-10 sm:h-12 w-auto object-contain" />
+                        </a>
                         <div>
                             <p className="text-[10px] sm:text-xs text-slate-500 font-bold tracking-wider uppercase">Student Dashboard</p>
                             <h1 className="text-lg sm:text-xl font-bold text-slate-900">
@@ -247,6 +249,30 @@ const Dashboard = ({ user, onSelectBook, onOpenLibrary }) => {
                         />
                     ))}
                 </div>
+
+                {onOpenPractice && (
+                    <div className="mt-8 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        {[
+                            { kind: 'grammar', label: 'Grammar practice', desc: 'Present and past tenses, questions, connectors.', Icon: PenLine },
+                            { kind: 'vocabulary', label: 'Vocabulary builder', desc: 'The words from your units and novels.', Icon: BookOpen },
+                        ].map(({ kind, label, desc, Icon }) => (
+                            <button
+                                key={kind}
+                                onClick={() => onOpenPractice(kind)}
+                                className="text-left bg-white rounded-2xl border border-slate-200 p-5 flex items-center gap-4 hover:border-pink-400 hover:shadow-md transition group"
+                            >
+                                <div className="w-12 h-12 rounded-xl bg-pink-100 text-pink-700 flex items-center justify-center shrink-0">
+                                    <Icon className="w-6 h-6" />
+                                </div>
+                                <div className="flex-1">
+                                    <p className="font-bold text-slate-900">{label}</p>
+                                    <p className="text-sm text-slate-600">{desc}</p>
+                                </div>
+                                <ArrowRight className="w-5 h-5 text-slate-400 group-hover:text-pink-600 transition" />
+                            </button>
+                        ))}
+                    </div>
+                )}
             </main>
         </div>
     );

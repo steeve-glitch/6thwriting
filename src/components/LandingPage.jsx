@@ -127,7 +127,9 @@ const LandingPage = ({ onStart }) => {
                 className="absolute bottom-6 sm:bottom-10 flex flex-col items-center gap-3 sm:gap-4"
             >
                 <div className="h-px w-10 sm:w-12 bg-slate-200" />
-                <img src={stJohnsLogo} alt="Logo" className="w-12 sm:w-16 h-auto transition-opacity cursor-pointer" />
+                <a href="https://stjohnsenglish.com" title="Back to St John's English" aria-label="Back to St John's English home page">
+                    <img src={stJohnsLogo} alt="St John's School crest" className="w-12 sm:w-16 h-auto transition-opacity hover:opacity-80" />
+                </a>
                 <p className="text-slate-400 text-[9px] sm:text-[10px] font-black tracking-[0.3em] sm:tracking-[0.4em] uppercase">
                     Literacy Companion
                 </p>

@@ -6,11 +6,29 @@ import NumberTheStarsModule from './components/activity/NumberTheStarsModule';
 import BugMuldoonModule from './components/activity/BugMuldoonModule';
 import SticksAndStonesModule from './components/activity/SticksAndStonesModule';
 import { ProgressProvider } from './context/ProgressContext';
+import PracticePage from './components/practice/PracticePage';
+import { practiceRouteFromPath } from './practice/route';
 const LibrarySearch = React.lazy(() => import('./components/LibrarySearch'));
 
 function App() {
   const [user, setUser] = useState({ name: '' });
   const [view, setView] = useState('landing'); // 'landing', 'dashboard', 'activity:...'
+  // /grammar and /vocabulary open the practice pages directly (no name needed).
+  const [practice, setPractice] = useState(() => practiceRouteFromPath(window.location.pathname));
+
+  const leavePractice = React.useCallback(() => {
+    if (window.location.pathname !== '/') window.history.pushState({}, '', '/');
+    setPractice(null);
+  }, []);
+
+  const openPractice = (kind) => {
+    window.history.pushState({}, '', `/${kind}`);
+    setPractice({ kind, setId: null });
+  };
+
+  if (practice) {
+    return <PracticePage initialRoute={practice} onHome={leavePractice} />;
+  }
 
   const handleStart = (name) => {
     setUser({ name });
@@ -67,6 +85,7 @@ function App() {
                 user={user}
                 onSelectBook={handleSelectBook}
                 onOpenLibrary={() => setView('library-search')}
+                onOpenPractice={openPractice}
               />
             </motion.div>
           )}
