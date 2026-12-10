@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Sparkles, Send, X, Bug, Star, Pencil, Bot } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { chatWithGemini } from '../services/gemini';
+import { askHelper } from '../services/chat';
 
 const AiAssistant = ({ context, isOpen, onToggle }) => {
     const studentName = context?.studentName || "";
@@ -85,7 +85,7 @@ const AiAssistant = ({ context, isOpen, onToggle }) => {
         setIsTyping(true);
 
         try {
-            const responseText = await chatWithGemini(messages, userMessage.text, context || {});
+            const responseText = await askHelper(messages, userMessage.text, context || {});
             const aiResponse = { role: 'assistant', text: responseText };
             setMessages(prev => [...prev, aiResponse]);
         } catch (error) {

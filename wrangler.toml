@@ -1,12 +1,31 @@
-# Static-assets Worker, no backend - moved here from Vercel on 2026-10-30.
+# Moved here from Vercel on 2026-10-30. Static assets plus one API route:
+# POST /api/chat (worker/index.js), the book helper, which needs the
+# GEMINI_API_KEY secret:  npx wrangler secret put GEMINI_API_KEY
 name = "sixth-writing"
+main = "worker/index.js"
 compatibility_date = "2026-10-30"
 workers_dev = true
 
+[vars]
+# Change the model here and redeploy if Google retires it.
+GEMINI_MODEL = "gemini-2.5-flash"
+
 [assets]
 directory = "./dist"
+binding = "ASSETS"
 # A single-page app: any path that isn't a file gets index.html.
 not_found_handling = "single-page-application"
+# Only /api/* reaches the Worker code; everything else is served as before.
+run_worker_first = ["/api/*"]
+
+# Per-IP throttle on the chat, so a public page can't drain the Gemini quota.
+[[ratelimits]]
+name = "CHAT_LIMITER"
+namespace_id = "1601"
+simple = { limit = 12, period = 60 }
+
+[observability]
+enabled = true
 
 [[routes]]
 pattern = "6thwriting.mrbell.app"
