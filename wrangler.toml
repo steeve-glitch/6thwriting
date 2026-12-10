@@ -8,7 +8,7 @@ workers_dev = true
 
 [vars]
 # Change the model here and redeploy if Google retires it.
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 [assets]
 directory = "./dist"

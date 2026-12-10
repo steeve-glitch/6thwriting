@@ -79,14 +79,13 @@ async function chat(request, env) {
     return json({ reply: FALLBACK }, 503);
   }
 
-  const model = env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const model = env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
   const payload = {
     systemInstruction: { parts: [{ text: buildSystemPrompt(context) }] },
     contents: [...history, { role: 'user', parts: [{ text: message }] }],
     generationConfig: {
       temperature: 0.7,
-      maxOutputTokens: 400,
-      thinkingConfig: { thinkingBudget: 0 },
+      maxOutputTokens: 1024,
     },
     safetySettings: [
       'HARM_CATEGORY_HARASSMENT',
